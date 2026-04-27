@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParallelBase — Brand Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00E5CC; --teal-dim: rgba(0,229,204,0.12);
+    --black: #0D0F12; --dark: #141720; --card: #1A1E28; --card2: #1F2433;
+    --border: rgba(255,255,255,0.07); --text: #E8EAF0; --muted: #6B7280;
+    --font: 'Barlow', sans-serif; --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--black); color: var(--text); font-family: var(--font); min-height: 100vh; }
+
+  .header { background: var(--dark); border-bottom: 1px solid var(--border); padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .hlogo { display: flex; align-items: center; gap: 10px; }
+  .hslashes { display: flex; gap: 5px; align-items: flex-start; }
+  .hslash { width: 6px; height: 20px; background: var(--teal); transform: skewX(-12deg); border-radius: 1px; }
+  .hslash.s2 { margin-top: 3px; }
+  .hwm { font-size: 15px; letter-spacing: 0.5px; }
+  .hwm b { font-weight: 700; color: #fff; }
+  .hwm span { font-weight: 400; color: var(--muted); }
+  .badge { background: var(--teal-dim); border: 1px solid rgba(0,229,204,0.25); color: var(--teal); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; }
+
+  .hero { padding: 56px 40px 36px; border-bottom: 1px solid var(--border); }
+  .hlabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal); font-weight: 600; margin-bottom: 14px; }
+  .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 10px; }
+  .hero p { font-size: 14px; color: var(--muted); max-width: 460px; line-height: 1.6; }
+
+  .main { padding: 36px 40px 80px; }
+  .section { margin-bottom: 52px; }
+  .sec-hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .sec-num { width: 22px; height: 22px; background: var(--teal-dim); border: 1px solid rgba(0,229,204,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--teal); font-family: var(--mono); flex-shrink: 0; }
+  .sec-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+  .gridcolor { display: grid; grid-template-columns: repeat(6,1fr); gap: 12px; }
+
+  .acard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s; }
+  .acard:hover { border-color: rgba(0,229,204,0.28); }
+  .aprev { display: flex; align-items: center; justify-content: center; min-height: 150px; width: 100%; overflow: hidden; padding: 28px; }
+  .aprev.dark { background: #0D0F12; }
+  .aprev.light { background: #F4F5F7; }
+  .aprev.teal-bg { background: #00E5CC; }
+  .aprev.grad { background: linear-gradient(135deg,#0D1A2A 0%,#0D2020 55%,#0A1A18 100%); }
+  .aprev.checker { background-image: linear-gradient(45deg,#1e2235 25%,transparent 25%),linear-gradient(-45deg,#1e2235 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1e2235 75%),linear-gradient(-45deg,transparent 75%,#1e2235 75%); background-size:14px 14px; background-position:0 0,0 7px,7px -7px,-7px 0; background-color:#14172a; }
+  .aprev svg { max-width: 100%; max-height: 100%; height: auto; display: block; }
+
+  .ameta { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .aname { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .aspec { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  .dlbtn { display: flex; align-items: center; gap: 5px; background: var(--teal-dim); border: 1px solid rgba(0,229,204,0.25); color: var(--teal); font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; font-family: var(--font); transition: background 0.15s; flex-shrink: 0; }
+  .dlbtn:hover { background: rgba(0,229,204,0.2); }
+  .ameta { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .ameta > div:first-child { min-width: 0; flex: 1; }
+  .sig-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  .ccard { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .cswatch { height: 64px; }
+  .cinfo { padding: 10px 12px; }
+  .cname { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .cval { font-size: 10px; font-family: var(--mono); color: var(--muted); line-height: 1.8; }
+
+  .ugrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ucard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .ucard.do { border-color: rgba(0,229,204,0.2); }
+  .ucard.dont { border-color: rgba(239,99,99,0.15); }
+  .ulabel { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .ucard.do .ulabel { color: var(--teal); }
+  .ucard.dont .ulabel { color: #EF6363; }
+  .ulist { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .ulist li { font-size: 12px; color: var(--muted); line-height: 1.5; display: flex; gap: 8px; }
+  .ucard.do .ulist li::before { content: "✓"; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+  .ucard.dont .ulist li::before { content: "✗"; color: #EF6363; font-weight: 700; flex-shrink: 0; }
+
+  .dlbar { background: var(--card); border: 1px solid rgba(0,229,204,0.18); border-radius: 12px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
+  .dlbar p { font-size: 13px; color: var(--muted); }
+  .dlbar strong { color: var(--text); }
+  .dlall { background: var(--teal); color: #0D0F12; font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; font-family: var(--font); display: flex; align-items: center; gap: 7px; white-space: nowrap; transition: opacity 0.15s; }
+  .dlall:hover { opacity: 0.88; }
+
+  .toast { position: fixed; bottom: 28px; right: 28px; background: var(--card2); border: 1px solid rgba(0,229,204,0.28); color: var(--text); font-size: 13px; padding: 11px 18px; border-radius: 8px; opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 999; display: flex; align-items: center; gap: 8px; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .tdot { width: 7px; height: 7px; background: var(--teal); border-radius: 50%; flex-shrink: 0; }
+
+  /* Signature card */
+  .sigcard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .sigprev { background: #FFFFFF; padding: 28px 32px; display: block; }
+  .sig-actions { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .sig-label { font-size: 13px; font-weight: 600; color: var(--text); }
+  .sig-label small { font-size: 11px; color: var(--muted); font-family: var(--mono); display: block; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hlogo">
+    <div class="hslashes"><div class="hslash"></div><div class="hslash s2"></div></div>
+    <div class="hwm"><b>PARALLEL</b><span>BASE</span></div>
+  </div>
+  <div class="badge">Brand Kit 1.1</div>
+</div>
+
+<div class="hero">
+  <p class="hlabel">Official Brand Assets</p>
+  <h1>PARALLELBASE<br>BRAND KIT</h1>
+  <p>All logos, icons, color values, and usage guidelines. Download each asset individually or grab the full kit at once.</p>
+</div>
+
+<div class="main">
+
+  <div class="dlbar">
+    <div>
+      <strong>Full Brand Kit — 14 Assets</strong>
+      <p>Download every asset in your preferred format</p>
+    </div>
+    <div class="sig-btns">
+      <button class="dlbtn" onclick="downloadAll('svg')">↓ All SVG</button>
+      <button class="dlbtn" onclick="downloadAll('png')">↓ All PNG</button>
+      <button class="dlbtn" onclick="downloadAll('jpg')">↓ All JPG</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">01</div><div class="sec-title">Primary Logos — Full Wordmark</div></div>
+    <div class="grid2" id="grid-logos"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">02</div><div class="sec-title">Icon Mark — Slash Logo</div></div>
+    <div class="grid4" id="grid-icons"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">03</div><div class="sec-title">Social Media Assets</div></div>
+    <div class="grid2" id="grid-social"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">04</div><div class="sec-title">Page &amp; Web Assets</div></div>
+    <div class="grid2" id="grid-page"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">05</div><div class="sec-title">Email Signatures</div></div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:16px; line-height:1.6;">Tap <strong style="color:var(--text);">Copy HTML</strong> and paste directly into Gmail → Settings → Signature. Tap <strong style="color:var(--text);">Download PNG</strong> for an image fallback.</p>
+    <div id="grid-signatures" style="display:grid; grid-template-columns:1fr; gap:16px;"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">06</div><div class="sec-title">Brand Tagline</div></div>
+    <div class="acard">
+      <div class="aprev dark" style="flex-direction:column; gap:8px; min-height:140px;">
+        <div style="font-family: Arial Black, Arial, sans-serif; font-size:32px; color:#FFFFFF; letter-spacing:1px;">The lead engine<br/><span style="color:#00E5CC;">for real estate.</span></div>
+      </div>
+      <div class="ameta">
+        <div>
+          <div class="aname">Official Tagline</div>
+          <div class="aspec">Use in signatures, OG images, business cards</div>
+        </div>
+        <button class="dlbtn" onclick="copyText('The lead engine for real estate.')">Copy Text</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">07</div><div class="sec-title">Color Palette</div></div>
+    <div class="gridcolor">
+      <div class="ccard"><div class="cswatch" style="background:#00E5CC;"></div><div class="cinfo"><div class="cname">Accent Teal</div><div class="cval">HEX #00E5CC<br>RGB 0,229,204<br>CMYK 100,0,11,10</div></div></div>
+      <div class="ccard"><div class="cswatch" style="background:#0D0F12;border-bottom:1px solid var(--border);"></div><div class="cinfo"><div class="cname">Brand Black</div><div class="cval">HEX #0D0F12<br>RGB 13,15,18<br>CMYK 0,0,0,93</div></div></div>
+      <div class="ccard"><div class="cswatch" style="background:#1A1A1A;"></div><div class="cinfo"><div class="cname">Near Black</div><div class="cval">HEX #1A1A1A<br>RGB 26,26,26<br>CMYK 0,0,0,90</div></div></div>
+      <div class="ccard"><div class="cswatch" style="background:#888888;"></div><div class="cinfo"><div class="cname">Mid Gray</div><div class="cval">HEX #888888<br>RGB 136,136,136<br>CMYK 0,0,0,47</div></div></div>
+      <div class="ccard"><div class="cswatch" style="background:#F4F5F7;border-bottom:1px solid var(--border);"></div><div class="cinfo"><div class="cname">Off White</div><div class="cval">HEX #F4F5F7<br>RGB 244,245,247<br>CMYK 1,1,0,3</div></div></div>
+      <div class="ccard"><div class="cswatch" style="background:#FFFFFF;border-bottom:1px solid var(--border);"></div><div class="cinfo"><div class="cname">Pure White</div><div class="cval">HEX #FFFFFF<br>RGB 255,255,255<br>CMYK 0,0,0,0</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hdr"><div class="sec-num">08</div><div class="sec-title">Usage Guidelines</div></div>
+    <div class="ugrid">
+      <div class="ucard do"><div class="ulabel">Do</div><ul class="ulist"><li>Use teal accent on dark or white backgrounds only</li><li>Maintain clear space equal to slash height on all sides</li><li>Use icon mark alone when logo is under 120px wide</li><li>Keep PARALLEL bold and BASE light always</li><li>Use SVG for all digital applications</li><li>Default to the dark background version</li></ul></div>
+      <div class="ucard dont"><div class="ulabel">Don't</div><ul class="ulist"><li>Never recolor the slashes — teal only (#00E5CC)</li><li>Don't place on busy or low-contrast photo backgrounds</li><li>Don't stretch, rotate, or skew the logo</li><li>Don't use the full wordmark below 120px wide</li><li>Don't add drop shadows or effects to the logo</li><li>Don't recreate — always use the provided files</li></ul></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"><div class="tdot"></div><span id="tmsg">Downloaded!</span></div>
+
+<script>
+// ==========================================================================
+// CENTRALIZED SVG BUILDERS — used for both preview AND download (WYSIWYG)
+// ==========================================================================
+
+// Build an ICON (mark only) centered on a square canvas
+// skewX(-10) shifts the bottom LEFT by h*tan(10). To visually center 2 slashes:
+function buildIcon(size, bg, slashColor, opts = {}) {
+  const slashH = size * 0.58;
+  const slashW = size * 0.14;
+  const gap = size * 0.06;
+  const rx = slashW * 0.18;
+  const tan10 = Math.tan(10 * Math.PI / 180);
+
+  // Visual horizontal footprint of 2 slashes = 2*slashW + gap + slashH*tan10
+  const totalVisualW = 2 * slashW + gap + slashH * tan10;
+  const leftVisualEdge = (size - totalVisualW) / 2;
+  const x1 = leftVisualEdge + slashH * tan10;
+  const x2 = x1 + slashW + gap;
+  const y = (size - slashH) / 2;
+
+  const bgRect = bg ? `<rect width="${size}" height="${size}" ${opts.radius ? `rx="${opts.radius}"` : ''} fill="${bg}"/>` : '';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${bgRect}<rect x="${x1.toFixed(2)}" y="${y.toFixed(2)}" width="${slashW.toFixed(2)}" height="${slashH.toFixed(2)}" rx="${rx.toFixed(2)}" fill="${slashColor}" transform="skewX(-10)"/><rect x="${x2.toFixed(2)}" y="${y.toFixed(2)}" width="${slashW.toFixed(2)}" height="${slashH.toFixed(2)}" rx="${rx.toFixed(2)}" fill="${slashColor}" transform="skewX(-10)"/></svg>`;
+}
+
+// Primary logos — just call buildBanner with a standard aspect ratio
+function buildLogo(bg, slashColor, textBoldColor, textLightColor) {
+  return buildBanner(800, 180, bg, slashColor, textBoldColor, textLightColor, 'center');
+}
+
+// Build a BANNER logo — size-aware, guarantees NO overflow
+// Strategy: determine horizontal padding first, then allocate remaining width,
+// split it between slash group and wordmark proportionally
+function buildBanner(W, H, bg, slashColor, textBoldColor, textLightColor, align = 'center') {
+  const tan10 = Math.tan(10 * Math.PI / 180);
+
+  // Reserve padding: at least 8% on each side
+  const padX = Math.max(W * 0.08, 40);
+  const innerW = W - padX * 2;
+
+  // PARALLELBASE visual ratio: slashes ~12%, text ~88%
+  // Logo group consumes: [slashes][gap][PARALLEL][BASE]
+  // Known ratios (Arial Black caps): "PARALLEL" (8 chars) ≈ 4.3x font-size wide
+  //                                  "BASE" (4 chars regular) ≈ 2.1x font-size wide
+  // Total text = 6.4x fontSize. Slashes + gap = slashH*0.52 + slashH*0.1 = 0.62 slashH
+  // fontSize ≈ slashH * 0.78
+  // textGap ≈ slashH * 0.22
+  //
+  // Total content width ≈ slashH*0.62 + slashH*0.22 + (slashH*0.78 * 6.4) = 5.83 * slashH
+  // Solve for slashH: slashH = innerW / 5.83
+  // But also cap slashH to H * 0.55 so it fits vertically
+
+  const maxSlashH_byWidth = innerW / 5.83;
+  const maxSlashH_byHeight = H * 0.55;
+  const slashH = Math.min(maxSlashH_byWidth, maxSlashH_byHeight);
+
+  const slashW = slashH * 0.26;
+  const slashGap = slashH * 0.10;
+  const fontSize = slashH * 0.78;
+  const parallelTextW = fontSize * 4.30;
+  const baseTextW = fontSize * 2.10;
+  const textGap = slashH * 0.22;
+
+  const slashGroupVisualW = slashW * 2 + slashGap + slashH * tan10;
+  const totalContentW = slashGroupVisualW + textGap + parallelTextW + baseTextW;
+
+  let startX;
+  if (align === 'center') startX = (W - totalContentW) / 2;
+  else startX = padX;
+
+  const slashX1 = startX + slashH * tan10;
+  const slashX2 = slashX1 + slashW + slashGap;
+  const slashY = (H - slashH) / 2;
+  const textStartX = slashX2 + slashW + textGap;
+  const textY = H / 2 + fontSize * 0.35;
+  const baseStartX = textStartX + parallelTextW + (fontSize * 0.06);
+
+  let bgEl = '';
+  if (typeof bg === 'string' && bg.startsWith('grad:')) {
+    const id = 'bg-' + Math.random().toString(36).slice(2, 8);
+    bgEl = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="${W}" y2="${H}" gradientUnits="userSpaceOnUse"><stop stop-color="#0D1A2A"/><stop offset="0.5" stop-color="#0D2020"/><stop offset="1" stop-color="#0A1A18"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/>`;
+  } else if (bg) {
+    bgEl = `<rect width="${W}" height="${H}" fill="${bg}"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${bgEl}<rect x="${slashX1.toFixed(2)}" y="${slashY.toFixed(2)}" width="${slashW.toFixed(2)}" height="${slashH.toFixed(2)}" rx="${(slashW*0.18).toFixed(2)}" fill="${slashColor}" transform="skewX(-10)"/><rect x="${slashX2.toFixed(2)}" y="${slashY.toFixed(2)}" width="${slashW.toFixed(2)}" height="${slashH.toFixed(2)}" rx="${(slashW*0.18).toFixed(2)}" fill="${slashColor}" transform="skewX(-10)"/><text x="${textStartX.toFixed(2)}" y="${textY.toFixed(2)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fontSize.toFixed(2)}" fill="${textBoldColor}" textLength="${parallelTextW.toFixed(2)}" lengthAdjust="spacingAndGlyphs">PARALLEL</text><text x="${baseStartX.toFixed(2)}" y="${textY.toFixed(2)}" font-family="Arial, sans-serif" font-weight="400" font-size="${fontSize.toFixed(2)}" fill="${textLightColor}" textLength="${baseTextW.toFixed(2)}" lengthAdjust="spacingAndGlyphs">BASE</text></svg>`;
+}
+
+// Build favicon composition (with rounded square bg)
+function buildFavicon(size) {
+  const rx = size * 0.19;
+  return buildIcon(size, '#00E5CC', '#0D0F12', { radius: rx });
+}
+
+// Build OG image (1200x630 with tagline underneath) using the banner builder
+function buildOG() {
+  const W = 1200, H = 630;
+  // Create an inner banner area at 70% height, tagline below
+  const bannerH = 320;
+  const banner = buildBanner(W, bannerH, null, '#00E5CC', '#FFFFFF', 'rgba(255,255,255,0.42)', 'center');
+  // Strip the outer svg tags from the banner to inline its contents
+  const bannerInner = banner.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const bannerY = 110;
+  const taglineY = bannerY + bannerH + 50;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><linearGradient id="ogg" x1="0" y1="0" x2="${W}" y2="${H}" gradientUnits="userSpaceOnUse"><stop stop-color="#0D1A2A"/><stop offset="0.5" stop-color="#0D2020"/><stop offset="1" stop-color="#0A1A18"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#ogg)"/><g transform="translate(0, ${bannerY})">${bannerInner}</g><text x="${W/2}" y="${taglineY}" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="30" fill="rgba(255,255,255,0.45)" letter-spacing="5">THE LEAD ENGINE REAL ESTATE WAS MISSING</text></svg>`;
+}
+
+// App icon with rounded corners
+function buildAppIcon() {
+  const size = 1024;
+  const slashH = 580, slashW = 150, slashGap = 30;
+  const rx = slashW * 0.14;
+  const tan10 = Math.tan(10 * Math.PI / 180);
+  const totalVisW = 2 * slashW + slashGap + slashH * tan10;
+  const leftEdge = (size - totalVisW) / 2;
+  const x1 = leftEdge + slashH * tan10;
+  const x2 = x1 + slashW + slashGap;
+  const y = (size - slashH) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="230" fill="#0D1520"/><rect x="${x1.toFixed(2)}" y="${y}" width="${slashW}" height="${slashH}" rx="${rx}" fill="#00E5CC" transform="skewX(-10)"/><rect x="${x2.toFixed(2)}" y="${y}" width="${slashW}" height="${slashH}" rx="${rx}" fill="#00E5CC" transform="skewX(-10)"/></svg>`;
+}
+
+// ==========================================================================
+// ASSET CATALOG — each asset uses the same SVG in preview and download
+// ==========================================================================
+const assets = {
+  // Primary logos
+  'logo-dark': buildLogo('#0D0F12', '#00E5CC', '#FFFFFF', '#888888'),
+  'logo-light': buildLogo('#F4F5F7', '#00E5CC', '#1A1A1A', '#888888'),
+  'logo-teal': buildLogo('#00E5CC', '#0D0F12', '#0D0F12', 'rgba(13,15,18,0.5)'),
+  'logo-gradient': (() => {
+    const base = buildLogo(null, '#00E5CC', '#FFFFFF', 'rgba(255,255,255,0.4)');
+    return base.replace('width="800" height="180">', `width="800" height="180"><defs><linearGradient id="lg" x1="0" y1="0" x2="800" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#0D1A2A"/><stop offset="0.5" stop-color="#0D2020"/><stop offset="1" stop-color="#0A1A18"/></linearGradient></defs><rect width="800" height="180" fill="url(#lg)"/>`);
+  })(),
+
+  // Icon marks
+  'icon-dark': buildIcon(400, '#0D0F12', '#00E5CC'),
+  'icon-light': buildIcon(400, '#F4F5F7', '#00E5CC'),
+  'icon-teal': buildIcon(400, '#00E5CC', '#0D0F12'),
+  'icon-transparent': buildIcon(400, null, '#00E5CC'),
+
+  // Social
+  'social-profile': buildIcon(400, '#0D0F12', '#00E5CC'),
+  'social-twitter': buildBanner(1500, 500, '#0D0F12', '#00E5CC', '#FFFFFF', '#888888', 'center'),
+  'social-linkedin': buildBanner(1584, 396, 'grad:', '#00E5CC', '#FFFFFF', 'rgba(255,255,255,0.42)', 'center'),
+  'social-instagram': buildIcon(1080, '#0D0F12', '#00E5CC'),
+
+  // Page / web
+  'favicon': buildFavicon(32),
+  'og-image': buildOG(),
+  'email-header': buildBanner(600, 160, '#FFFFFF', '#00E5CC', '#1A1A1A', '#888888', 'center'),
+  'app-icon': buildAppIcon()
+};
+
+// ==========================================================================
+// RENDER PREVIEWS — each card uses the EXACT SVG that will be downloaded
+// ==========================================================================
+const cardDefs = {
+  logos: [
+    { id: 'logo-dark', name: 'Primary — Dark BG', spec: 'SVG · Recommended default', preview: 'dark' },
+    { id: 'logo-light', name: 'Primary — Light BG', spec: 'SVG · Print & web', preview: 'light' },
+    { id: 'logo-teal', name: 'Primary — Teal BG', spec: 'SVG · Brand accents', preview: 'teal-bg' },
+    { id: 'logo-gradient', name: 'Primary — Gradient BG', spec: 'SVG · Hero / OG use', preview: 'grad' }
+  ],
+  icons: [
+    { id: 'icon-dark', name: 'Icon — Dark', spec: 'SVG · App icons', preview: 'dark' },
+    { id: 'icon-light', name: 'Icon — Light', spec: 'SVG · Print', preview: 'light' },
+    { id: 'icon-teal', name: 'Icon — Teal', spec: 'SVG · Merch', preview: 'teal-bg' },
+    { id: 'icon-transparent', name: 'Icon — Transparent', spec: 'SVG · Overlays', preview: 'checker' }
+  ],
+  social: [
+    { id: 'social-profile', name: 'Profile Icon', spec: '400×400 · All platforms', preview: 'dark' },
+    { id: 'social-twitter', name: 'Twitter / X Header', spec: '1500×500 · Banner', preview: 'dark' },
+    { id: 'social-linkedin', name: 'LinkedIn Cover', spec: '1584×396 · Banner', preview: 'grad' },
+    { id: 'social-instagram', name: 'Instagram / FB Square', spec: '1080×1080 · Post', preview: 'dark' }
+  ],
+  page: [
+    { id: 'favicon', name: 'Favicon', spec: 'ICO / PNG — browser tab', preview: 'dark' },
+    { id: 'og-image', name: 'OG / Link Preview', spec: '1200×630 · Social share', preview: 'grad' },
+    { id: 'email-header', name: 'Email Header', spec: '600×160 · PNG @2x', preview: 'light' },
+    { id: 'app-icon', name: 'App Icon', spec: '1024×1024 · iOS / Android', preview: 'dark' }
+  ]
+};
+
+function renderGrid(gridId, defs) {
+  const el = document.getElementById(gridId);
+  el.innerHTML = defs.map(d => `
+    <div class="acard">
+      <div class="aprev ${d.preview}">${assets[d.id]}</div>
+      <div class="ameta">
+        <div>
+          <div class="aname">${d.name}</div>
+          <div class="aspec">${d.spec}</div>
+        </div>
+        <div class="sig-btns">
+          <button class="dlbtn" onclick="dl('${d.id}')">↓ SVG</button>
+          <button class="dlbtn" onclick="dlRaster('${d.id}', 'png')">↓ PNG</button>
+          <button class="dlbtn" onclick="dlRaster('${d.id}', 'jpg')">↓ JPG</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderGrid('grid-logos', cardDefs.logos);
+renderGrid('grid-icons', cardDefs.icons);
+renderGrid('grid-social', cardDefs.social);
+renderGrid('grid-page', cardDefs.page);
+
+// ==========================================================================
+// EMAIL SIGNATURES — HTML email signature builder
+// ==========================================================================
+const team = [
+  { name: 'Emiliano Arias', role: 'Co-Founder', email: 'emiliano@parallelbase.io', phone: '585.967.0349' },
+  { name: 'Andres Roldan', role: 'Co-Founder', email: 'andres@parallelbase.io', phone: '786.450.2905' },
+  { name: 'Gian Jacome', role: 'Co-Founder', email: 'gian@parallelbase.io', phone: '786.234.0437' }
+];
+
+// The SVG mark used inside the signature (teal slashes on white)
+function sigMarkSVG() {
+  return buildIcon(88, null, '#00E5CC').replace('width="88" height="88"', 'width="70" height="70"');
+}
+
+// Returns the HTML of the email signature (table-based for email client compatibility)
+function buildSignatureHTML(person) {
+  const mark = sigMarkSVG();
+  return `<table cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, Helvetica, sans-serif; color: #1A1A1A; border-collapse: collapse;">
+  <tr>
+    <td style="padding-right: 22px; vertical-align: middle; border-right: 1px solid #E5E7EB;">
+      <div style="margin-bottom: 6px;">${mark}</div>
+      <div style="font-family: Arial Black, Arial, sans-serif; font-weight: 900; font-size: 22px; color: #1A1A1A; line-height: 1;">PARALLEL</div>
+      <div style="font-family: Arial Black, Arial, sans-serif; font-weight: 900; font-size: 22px; color: #888888; line-height: 1; margin-top: 2px;">BASE</div>
+      <div style="font-family: Arial, sans-serif; font-size: 10px; color: #00B8A3; letter-spacing: 0.5px; margin-top: 6px;">The lead engine for real estate.</div>
+    </td>
+    <td style="padding-left: 22px; vertical-align: middle;">
+      <div style="font-family: Arial, sans-serif; font-size: 18px; font-weight: 700; color: #1A1A1A; line-height: 1.2;">${person.name}</div>
+      <div style="font-family: Arial, sans-serif; font-size: 12px; color: #888888; margin-top: 2px; margin-bottom: 12px;">${person.role}</div>
+      <div style="font-family: Arial, sans-serif; font-size: 13px; color: #1A1A1A; line-height: 1.7;">
+        <div><span style="color:#00B8A3; font-weight:700;">✉</span>&nbsp;<a href="mailto:${person.email}" style="color:#1A1A1A; text-decoration:none;">${person.email}</a></div>
+        <div><span style="color:#00B8A3; font-weight:700;">⬢</span>&nbsp;<a href="https://www.parallelbase.io" style="color:#1A1A1A; text-decoration:none;">www.parallelbase.io</a></div>
+        <div><span style="color:#00B8A3; font-weight:700;">☏</span>&nbsp;${person.phone}</div>
+      </div>
+    </td>
+  </tr>
+</table>`;
+}
+
+// Render all signatures
+function renderSignatures() {
+  const el = document.getElementById('grid-signatures');
+  el.innerHTML = team.map((p, i) => {
+    const html = buildSignatureHTML(p);
+    return `
+    <div class="sigcard">
+      <div class="sigprev" id="sig-prev-${i}">${html}</div>
+      <div class="sig-actions">
+        <div class="sig-label">${p.name} <small>${p.email} · ${p.phone}</small></div>
+        <div class="sig-btns">
+          <button class="dlbtn" onclick="copySigHTML(${i})">Copy HTML</button>
+          <button class="dlbtn" onclick="dlSigImg(${i}, 'png')">↓ PNG</button>
+          <button class="dlbtn" onclick="dlSigImg(${i}, 'jpg')">↓ JPG</button>
+        </div>
+      </div>
+    </div>
+    `;
+  }).join('');
+}
+
+function copySigHTML(i) {
+  const html = buildSignatureHTML(team[i]);
+  // Try modern clipboard API with HTML; fallback to text
+  if (navigator.clipboard && window.ClipboardItem) {
+    const blob = new Blob([html], { type: 'text/html' });
+    const textBlob = new Blob([html], { type: 'text/plain' });
+    navigator.clipboard.write([new ClipboardItem({ 'text/html': blob, 'text/plain': textBlob })])
+      .then(() => showToast(`Copied ${team[i].name}'s signature — paste into Gmail`))
+      .catch(() => { navigator.clipboard.writeText(html); showToast(`Copied as HTML text — paste into Gmail`); });
+  } else {
+    navigator.clipboard.writeText(html);
+    showToast(`Copied ${team[i].name}'s signature HTML`);
+  }
+}
+
+function copyText(txt) {
+  navigator.clipboard.writeText(txt);
+  showToast(`Copied: "${txt}"`);
+}
+
+function dlSigImg(i, format) {
+  // Render the signature DOM node to PNG/JPG
+  const prev = document.getElementById(`sig-prev-${i}`);
+  const rect = prev.getBoundingClientRect();
+  const w = Math.ceil(rect.width);
+  const h = Math.ceil(rect.height);
+  const htmlContent = prev.innerHTML;
+  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="background:#FFFFFF; padding:0; width:${w}px; height:${h}px;">${htmlContent}</div></foreignObject></svg>`;
+  const img = new Image();
+  const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = w * 2;
+    canvas.height = h * 2;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+    const ext = format === 'jpg' ? 'jpg' : 'png';
+    canvas.toBlob((rasterBlob) => {
+      const dlUrl = URL.createObjectURL(rasterBlob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `parallelbase-signature-${team[i].name.toLowerCase().replace(' ', '-')}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(dlUrl);
+      showToast(`Downloaded ${team[i].name}'s signature as ${ext.toUpperCase()}`);
+    }, mime, 0.92);
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => {
+    showToast(`${format.toUpperCase()} export failed — use Copy HTML instead`);
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+renderSignatures();
+
+function dl(id) {
+  const svg = assets[id];
+  if (!svg) return;
+  const blob = new Blob([svg], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `parallelbase-${id}.svg`; a.click();
+  URL.revokeObjectURL(url);
+  showToast(`Downloaded parallelbase-${id}.svg`);
+}
+
+// Convert SVG asset to PNG or JPG and download
+// PNG: preserves transparency (good for logos to overlay)
+// JPG: forces white background (smaller file, universal compat for social uploads)
+function dlRaster(id, format) {
+  const svg = assets[id];
+  if (!svg) return;
+
+  // Parse out the viewBox to get native dimensions
+  const vbMatch = svg.match(/viewBox="([\d.\s]+)"/);
+  let nativeW = 1200, nativeH = 1200;
+  if (vbMatch) {
+    const parts = vbMatch[1].trim().split(/\s+/).map(Number);
+    nativeW = parts[2] || 1200;
+    nativeH = parts[3] || 1200;
+  }
+
+  // Use 2x scale for retina, but cap at 4000px max dimension
+  let scale = 2;
+  if (nativeW * scale > 4000 || nativeH * scale > 4000) {
+    scale = Math.min(4000 / nativeW, 4000 / nativeH);
+  }
+  const outW = Math.round(nativeW * scale);
+  const outH = Math.round(nativeH * scale);
+
+  const blob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+
+    // For JPG, fill white background first (JPG doesn't support transparency)
+    if (format === 'jpg') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, outW, outH);
+    }
+
+    ctx.drawImage(img, 0, 0, outW, outH);
+
+    const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+    const ext = format === 'jpg' ? 'jpg' : 'png';
+    const quality = format === 'jpg' ? 0.92 : 1;
+
+    canvas.toBlob((rasterBlob) => {
+      if (!rasterBlob) {
+        showToast(`${ext.toUpperCase()} export failed — try SVG instead`);
+        URL.revokeObjectURL(url);
+        return;
+      }
+      const dlUrl = URL.createObjectURL(rasterBlob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `parallelbase-${id}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(dlUrl);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded parallelbase-${id}.${ext} (${outW}×${outH})`);
+    }, mime, quality);
+  };
+
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    showToast(`${format.toUpperCase()} export failed — try SVG instead`);
+  };
+
+  img.src = url;
+}
+
+function downloadAll(format = 'svg') {
+  const keys = Object.keys(assets);
+  const delay = format === 'svg' ? 150 : 400; // raster needs more time per asset
+  keys.forEach((k, i) => setTimeout(() => {
+    if (format === 'svg') dl(k);
+    else dlRaster(k, format);
+  }, i * delay));
+  showToast(`Downloading all ${keys.length} assets as ${format.toUpperCase()}...`);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('tmsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
